@@ -1,0 +1,26 @@
+import { test, expect } from '../../fixtures/ui-fixtures';
+import { env } from '../../config/env';
+import { LOGIN_ERRORS } from '../../constants';
+
+const loginCases = [
+  {
+    scenario: 'user with invalid credentials',
+    username: 'Test',
+    password: 'Test',
+    errorMessage: LOGIN_ERRORS.invalidCredentials,
+  },
+  {
+    scenario: 'locked out user',
+    username: env.ui.lockedOutUser,
+    password: env.ui.password,
+    errorMessage: LOGIN_ERRORS.lockedOutUser,
+  },
+] as const;
+
+for (const { scenario, username, password, errorMessage } of loginCases) {
+  test(`Shows an error message when ${scenario} tries to log in`, async ({ pageManager }) => {
+    await pageManager.loginPage.goto();
+    await pageManager.loginPage.login(username, password);
+    await expect(pageManager.loginPage.errorMessage).toHaveText(errorMessage);
+  });
+}
