@@ -8,3 +8,8 @@ export const PRODUCT_SORT_OPTIONS = {
 } as const;
 
 export type ProductSortOption = (typeof PRODUCT_SORT_OPTIONS)[keyof typeof PRODUCT_SORT_OPTIONS];
+
+export const LOGIN_ERRORS = {
+  lockedOutUser: 'Epic sadface: Sorry, this user has been locked out.',
+  invalidCredentials: 'Epic sadface: Username and password do not match any user in this service',
+} as const;
