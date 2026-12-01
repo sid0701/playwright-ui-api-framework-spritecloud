@@ -42,4 +42,5 @@ export default defineConfig(
 
   // Must stay last: turns off rules that would clash with Prettier
   prettier,
+  { rules: { curly: ['error', 'all'] } },
 );
