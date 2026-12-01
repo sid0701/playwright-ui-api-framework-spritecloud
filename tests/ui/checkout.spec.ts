@@ -1,0 +1,16 @@
+import { env } from '../../config/env';
+import { TAX_RATE } from '../../constants';
+import { expect, test } from '../../fixtures/ui-fixtures';
+import { DEFAULT_CUSTOMER } from '../../test-data/customer';
+import { PRODUCTS } from '../../test-data/products';
+import { totalIncludingTax } from '../../utils/calculator';
+
+test('Validate the final price of 2 checked out items', async ({ pageManager, checkoutFlow }) => {
+  const productsToCheckout = [PRODUCTS.backpack, PRODUCTS.onesie];
+  const itemTotal = productsToCheckout.reduce((sum, p) => sum + p.price, 0);
+  await pageManager.loginPage.goto();
+  await pageManager.loginPage.login(env.ui.standardUser, env.ui.password);
+  await checkoutFlow.checkoutProducts(productsToCheckout, DEFAULT_CUSTOMER);
+  const actualTotal = await pageManager.checkoutOverviewPage.getTotal();
+  expect(actualTotal).toBeCloseTo(totalIncludingTax(itemTotal, TAX_RATE), 2);
+});
