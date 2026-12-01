@@ -1,13 +1,18 @@
 import { type Locator, type Page } from '@playwright/test';
 import { Product } from '../test-data/products';
+import { ProductSortOption } from '../constants';
 
 export class InventoryPage {
   private readonly productCards: Locator;
   private readonly cartLink: Locator;
+  private readonly sortProductsDropdown: Locator;
+  private readonly productNames: Locator;
 
   constructor(private readonly page: Page) {
     this.productCards = page.getByTestId('inventory-item');
     this.cartLink = page.getByTestId('shopping-cart-link');
+    this.sortProductsDropdown = page.getByTestId('product-sort-container');
+    this.productNames = page.getByTestId('inventory-item-name');
   }
 
   private productCard(productName: string): Locator {
@@ -24,5 +29,13 @@ export class InventoryPage {
 
   async openCart(): Promise<void> {
     await this.cartLink.click();
+  }
+
+  async sortProducts(productSortOption: ProductSortOption) {
+    await this.sortProductsDropdown.selectOption(productSortOption);
+  }
+
+  async getNamesOfAllProducts(): Promise<string[]> {
+    return await this.productNames.allInnerTexts();
   }
 }
