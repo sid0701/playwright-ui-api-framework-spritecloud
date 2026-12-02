@@ -1,5 +1,5 @@
 import { env } from '../../config/env';
-import { PRODUCT_SORT_OPTIONS } from '../../constants';
+import { PRODUCT_SORT_OPTIONS } from '../../constants/ui';
 import { expect, test } from '../../fixtures/ui-fixtures';
 import { PRODUCTS } from '../../test-data/ui/products';
 import { sortZtoA } from '../../utils/sorting';

@@ -17,4 +17,6 @@ export const PRODUCTS = {
     price: 129.99,
     discountPercentage: 16.51,
   },
-};
+} as const;
+
+export const MISSING_PRODUCT_ID = 0;

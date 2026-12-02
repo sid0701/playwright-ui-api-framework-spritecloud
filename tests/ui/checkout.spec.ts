@@ -1,5 +1,5 @@
 import { env } from '../../config/env';
-import { TAX_RATE } from '../../constants';
+import { TAX_RATE } from '../../constants/ui';
 import { expect, test } from '../../fixtures/ui-fixtures';
 import { DEFAULT_CUSTOMER } from '../../test-data/ui/customer';
 import { PRODUCTS } from '../../test-data/ui/products';
