@@ -11,9 +11,9 @@ test('gets a product by id and validates its content', async ({ productsClient }
 });
 
 test('deletes a product', async ({ productsClient }) => {
-  const productToDelete = PRODUCTS.chanelNoir
-  const deleteResponse = await productsClient.deleteProduct(productToDelete.id)
-  expect(deleteResponse.status()).toBe(200)
-  const deletedProduct = DeletedProductSchema.parse(await deleteResponse.json())
-  expect(deletedProduct).toMatchObject(productToDelete)
-})
+  const productToDelete = PRODUCTS.chanelNoir;
+  const deleteResponse = await productsClient.deleteProduct(productToDelete.id);
+  expect(deleteResponse.status()).toBe(200);
+  const deletedProduct = DeletedProductSchema.parse(await deleteResponse.json());
+  expect(deletedProduct).toMatchObject(productToDelete);
+});
