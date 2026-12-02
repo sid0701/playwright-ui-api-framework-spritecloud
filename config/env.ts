@@ -33,5 +33,7 @@ export const env = {
   },
   api: {
     baseUrl: required('API_BASE_URL'),
+    username: required('API_USERNAME'),
+    password: required('API_PASSWORD'),
   },
 } as const;
