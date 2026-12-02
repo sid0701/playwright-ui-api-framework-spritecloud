@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures/ui-fixtures';
 import { env } from '../../config/env';
-import { LOGIN_ERRORS } from '../../constants';
+import { LOGIN_ERRORS } from '../../constants/ui';
 
 const loginCases = [
   {
