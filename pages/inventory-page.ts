@@ -1,5 +1,5 @@
 import { type Locator, type Page } from '@playwright/test';
-import { Product } from '../test-data/products';
+import { Product } from '../test-data/ui/products';
 import { ProductSortOption } from '../constants';
 
 export class InventoryPage {

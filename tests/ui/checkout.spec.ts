@@ -1,8 +1,8 @@
 import { env } from '../../config/env';
 import { TAX_RATE } from '../../constants';
 import { expect, test } from '../../fixtures/ui-fixtures';
-import { DEFAULT_CUSTOMER } from '../../test-data/customer';
-import { PRODUCTS } from '../../test-data/products';
+import { DEFAULT_CUSTOMER } from '../../test-data/ui/customer';
+import { PRODUCTS } from '../../test-data/ui/products';
 import { totalIncludingTax } from '../../utils/calculator';
 
 test('Validate the final price of 2 checked out items', async ({ pageManager, checkoutFlow }) => {
