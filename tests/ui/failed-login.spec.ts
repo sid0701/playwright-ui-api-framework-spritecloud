@@ -1,12 +1,13 @@
 import { test, expect } from '../../fixtures/ui-fixtures';
 import { env } from '../../config/env';
 import { LOGIN_ERRORS } from '../../constants/ui';
+import { INVALID_CREDENTIALS } from '../../test-data/ui/login';
 
 const loginCases = [
   {
     scenario: 'user with invalid credentials',
-    username: 'Test',
-    password: 'Test',
+    username: INVALID_CREDENTIALS.username,
+    password: INVALID_CREDENTIALS.password,
     errorMessage: LOGIN_ERRORS.invalidCredentials,
   },
   {
