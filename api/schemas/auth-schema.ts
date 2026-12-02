@@ -11,7 +11,7 @@ export const LoginResponseSchema = z.object({
   accessToken: z.string().min(1),
   refreshToken: z.string().min(1),
 });
-export type Login = z.infer<typeof LoginResponseSchema>;
+export type LoginResponse = z.infer<typeof LoginResponseSchema>;
 
 export const CurrentUserSchema = LoginResponseSchema.pick({ id: true, username: true });
 export type CurrentUser = z.infer<typeof CurrentUserSchema>;
