@@ -6,4 +6,8 @@ export class ProductsClient {
   getProduct(productId: number): Promise<APIResponse> {
     return this.request.get(`/products/${productId}`);
   }
+
+  deleteProduct(productId: number): Promise<APIResponse> {
+    return this.request.delete(`/products/${productId}`);
+  }
 }

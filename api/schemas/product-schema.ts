@@ -21,3 +21,9 @@ export const ProductSchema = z.object({
   minimumOrderQuantity: z.number().int().positive(),
 });
 export type Product = z.infer<typeof ProductSchema>;
+
+export const DeletedProductSchema = ProductSchema.extend({
+  isDeleted: z.literal(true),
+  deletedOn: z.iso.datetime(),
+});
+export type DeletedProduct = z.infer<typeof DeletedProductSchema>;
