@@ -1,6 +1,7 @@
 import { LoginResponseSchema } from '../../api/schemas/auth-schema';
 import { type NewCart, CartSchema } from '../../api/schemas/cart-schema';
 import { env } from '../../config/env';
+import { HTTP_STATUS } from '../../constants/api';
 import { test, expect } from '../../fixtures/api-fixtures';
 import { CART_ITEMS } from '../../test-data/api/carts';
 
@@ -10,7 +11,7 @@ test('creates a cart with 3 products for the same logged in user id and validate
 }) => {
   const { username, password } = env.api;
   const loginResponse = await authClient.login(username, password);
-  expect(loginResponse.status()).toBe(200);
+  expect(loginResponse.status()).toBe(HTTP_STATUS.ok);
   const session = LoginResponseSchema.parse(await loginResponse.json());
   const userId = session.id;
 
@@ -19,7 +20,7 @@ test('creates a cart with 3 products for the same logged in user id and validate
     products: CART_ITEMS,
   };
   const cartResponse = await cartClient.addCart(newCart);
-  expect(cartResponse.status()).toBe(201);
+  expect(cartResponse.status()).toBe(HTTP_STATUS.created);
 
   const cart = CartSchema.parse(await cartResponse.json());
   expect(cart.products.length).toBeGreaterThan(0);
