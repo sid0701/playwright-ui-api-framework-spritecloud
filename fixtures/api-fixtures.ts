@@ -1,12 +1,12 @@
 import { test as base, expect } from '@playwright/test';
 import { AuthClient } from '../api/clients/auth-client';
 import { ProductsClient } from '../api/clients/products-client';
-import { CartClient } from '../api/clients/cart-client';
+import { CartsClient } from '../api/clients/carts-client';
 
 export type APIFixtures = {
   authClient: AuthClient;
   productsClient: ProductsClient;
-  cartClient: CartClient;
+  cartClient: CartsClient;
 };
 
 export const test = base.extend<APIFixtures>({
@@ -17,7 +17,7 @@ export const test = base.extend<APIFixtures>({
     await use(new ProductsClient(request));
   },
   cartClient: async ({ request }, use) => {
-    await use(new CartClient(request));
+    await use(new CartsClient(request));
   },
 });
 
