@@ -1,6 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
-import { Product } from '../test-data/ui/products';
-import { ProductSortOption } from '../constants/ui';
+import { type Product } from '../test-data/ui/products';
+import { type ProductSortOption } from '../constants/ui';
 
 export class InventoryPage {
   private readonly productCards: Locator;

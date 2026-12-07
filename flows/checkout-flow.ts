@@ -1,6 +1,6 @@
-import { PageManager } from '../pages/page-manager';
-import { Customer } from '../test-data/ui/customer';
-import { Product } from '../test-data/ui/products';
+import { type PageManager } from '../pages/page-manager';
+import { type Customer } from '../test-data/ui/customer';
+import { type Product } from '../test-data/ui/products';
 
 export class CheckoutFlow {
   constructor(private readonly pageManager: PageManager) {}
