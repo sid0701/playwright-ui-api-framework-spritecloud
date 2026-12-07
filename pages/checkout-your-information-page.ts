@@ -1,5 +1,5 @@
 import { type Locator, type Page } from '@playwright/test';
-import { Customer } from '../test-data/ui/customer';
+import { type Customer } from '../test-data/ui/customer';
 
 export class CheckoutYourInformationPage {
   private readonly firstNameInput: Locator;

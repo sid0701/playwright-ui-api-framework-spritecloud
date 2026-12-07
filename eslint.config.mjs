@@ -26,6 +26,11 @@ export default defineConfig(
     rules: {
       // A promise that is not awaited: the classic cause of flaky Playwright tests
       '@typescript-eslint/no-floating-promises': 'error',
+      // Imports used only as types must say `type`, so they are always erased
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        { prefer: 'type-imports', fixStyle: 'inline-type-imports' },
+      ],
     },
   },
 
