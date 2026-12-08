@@ -1,4 +1,5 @@
 import { type Locator, type Page } from '@playwright/test';
+import { URL_PATTERNS } from '../constants/ui';
 
 export class YourCartPage {
   private readonly checkoutButton: Locator;
@@ -9,5 +10,6 @@ export class YourCartPage {
 
   async gotoCheckout(): Promise<void> {
     await this.checkoutButton.click();
+    await this.page.waitForURL(URL_PATTERNS.checkoutYourInformation);
   }
 }

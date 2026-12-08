@@ -1,6 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 import { type Product } from '../test-data/ui/products';
-import { type ProductSortOption } from '../constants/ui';
+import { URL_PATTERNS, type ProductSortOption } from '../constants/ui';
 
 export class InventoryPage {
   private readonly productCards: Locator;
@@ -29,6 +29,7 @@ export class InventoryPage {
 
   async openCart(): Promise<void> {
     await this.cartLink.click();
+    await this.page.waitForURL(URL_PATTERNS.yourCart);
   }
 
   async sortProducts(productSortOption: ProductSortOption): Promise<void> {
