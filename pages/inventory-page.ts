@@ -31,7 +31,7 @@ export class InventoryPage {
     await this.cartLink.click();
   }
 
-  async sortProducts(productSortOption: ProductSortOption) {
+  async sortProducts(productSortOption: ProductSortOption): Promise<void> {
     await this.sortProductsDropdown.selectOption(productSortOption);
   }
 
