@@ -14,7 +14,7 @@ export class CheckoutYourInformationPage {
     this.continueButton = page.getByTestId('continue');
   }
 
-  async fillCustomerDetails(customer: Customer) {
+  async fillCustomerDetails(customer: Customer): Promise<void> {
     await this.firstNameInput.fill(customer.firstName);
     await this.lastNameInput.fill(customer.lastName);
     await this.postalCodeInput.fill(customer.postalCode);

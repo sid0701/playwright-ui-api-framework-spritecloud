@@ -31,6 +31,7 @@ export default defineConfig(
         'error',
         { prefer: 'type-imports', fixStyle: 'inline-type-imports' },
       ],
+      '@typescript-eslint/explicit-function-return-type': 'error',
     },
   },
 
