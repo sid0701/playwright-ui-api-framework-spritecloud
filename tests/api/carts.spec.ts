@@ -3,7 +3,7 @@ import { type NewCart, CartSchema } from '../../api/schemas/cart-schema';
 import { env } from '../../config/env';
 import { HTTP_STATUS } from '../../constants/api';
 import { test, expect } from '../../fixtures/api-fixtures';
-import { CART_ITEMS } from '../../test-data/api/carts';
+import { PRODUCTS } from '../../test-data/api/products';
 
 test('creates a cart with 3 products for the same logged in user id and validates its content', async ({
   cartClient,
@@ -17,7 +17,11 @@ test('creates a cart with 3 products for the same logged in user id and validate
 
   const newCart: NewCart = {
     userId: userId,
-    products: CART_ITEMS,
+    products: [
+      { id: PRODUCTS.chanelNoir.id, quantity: 2 },
+      { id: PRODUCTS.essenceMascara.id, quantity: 3 },
+      { id: PRODUCTS.redLipstick.id, quantity: 5 },
+    ],
   };
   const cartResponse = await cartClient.addCart(newCart);
   expect(cartResponse.status()).toBe(HTTP_STATUS.created);
@@ -29,8 +33,8 @@ test('creates a cart with 3 products for the same logged in user id and validate
 
   for (let i = 0; i < cart.products.length; i++) {
     const currentProduct = cart.products[i];
-    expect(currentProduct.id).toBe(CART_ITEMS[i].id);
-    expect(currentProduct.quantity).toBe(CART_ITEMS[i].quantity);
+    expect(currentProduct.id).toBe(newCart.products[i].id);
+    expect(currentProduct.quantity).toBe(newCart.products[i].quantity);
     expect(currentProduct.total).toBeCloseTo(currentProduct.price * currentProduct.quantity, 2);
     discountedTotal += currentProduct.discountedPrice;
     total += currentProduct.total;
@@ -39,7 +43,7 @@ test('creates a cart with 3 products for the same logged in user id and validate
   expect(cart.total).toBeCloseTo(total, 2);
   expect(cart.discountedTotal).toBeCloseTo(discountedTotal, 2);
   expect(cart.userId).toBe(userId);
-  expect(cart.totalProducts).toBe(CART_ITEMS.length);
-  const totalQuantity = CART_ITEMS.reduce((sum, item) => sum + item.quantity, 0);
+  expect(cart.totalProducts).toBe(newCart.products.length);
+  const totalQuantity = newCart.products.reduce((sum, item) => sum + item.quantity, 0);
   expect(cart.totalQuantity).toBe(totalQuantity);
 });
